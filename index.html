@@ -33,7 +33,8 @@
   --ease:cubic-bezier(.2,.7,.2,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%;scroll-padding-top:72px}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:124px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 body{font-family:var(--text);font-weight:500;font-size:16px;line-height:1.55;color:var(--ink);background:var(--paper);font-feature-settings:'locl' 0;overflow-x:hidden}
 img{display:block;max-width:100%}
 button,input,select{font:inherit;color:inherit}
@@ -53,7 +54,7 @@ h2{font-size:clamp(34px,8.6vw,56px);margin:10px 0 0}
 .stitch .m{stroke:#fff;stroke-width:4;stroke-dasharray:1;stroke-dashoffset:0}
 
 /* ---------- header ---------- */
-.top{position:fixed;inset:0 0 auto;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:calc(12px + env(safe-area-inset-top)) var(--pad) 12px;color:var(--cream);transition:background .35s,color .35s,box-shadow .35s}
+.top{position:fixed;inset:0 0 auto;z-index:40;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:calc(12px + env(safe-area-inset-top)) var(--pad) 12px;color:var(--cream);transition:background .35s,color .35s,box-shadow .35s}
 .top.solid{background:rgba(251,248,241,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--ivy);box-shadow:0 1px 0 var(--line)}
 .wm{display:block;line-height:.78;text-decoration:none;text-shadow:0 1px 12px rgba(0,0,0,.22)}
 .top.solid .wm{text-shadow:none}
@@ -64,6 +65,24 @@ h2{font-size:clamp(34px,8.6vw,56px);margin:10px 0 0}
 .lang button{font-size:12px;font-weight:700;letter-spacing:.08em;min-width:44px;height:34px;border-radius:99px;transition:background .3s,color .3s}
 .lang button[aria-pressed="true"]{background:var(--cream);color:var(--ivy)}
 .top.solid .lang button[aria-pressed="true"]{background:var(--ivy);color:var(--cream)}
+
+/* section nav */
+.sec{order:3;flex:0 0 calc(100% + 2*var(--pad));margin:0 calc(-1*var(--pad));display:flex;gap:6px;padding:0 var(--pad);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;max-height:0;opacity:0;transition:max-height .4s var(--ease),opacity .3s,margin-top .4s var(--ease);-webkit-overflow-scrolling:touch}
+.sec::-webkit-scrollbar{display:none}
+.top.solid .sec{max-height:56px;opacity:1;margin-top:10px}
+.sec a{flex:none;min-height:40px;display:inline-flex;align-items:center;padding:0 15px;border-radius:99px;font-size:13.5px;font-weight:700;text-decoration:none;color:var(--ivy);border:1px solid var(--line);background:#fff;transition:background .3s,color .3s,border-color .3s;position:relative;overflow:hidden}
+.sec a[aria-current="true"]{background:var(--ivy);color:var(--cream);border-color:var(--ivy)}
+.top:not(.solid) .sec a{visibility:hidden}
+@media (min-width:960px){
+  .top{flex-wrap:nowrap}
+  .sec{order:0;flex:1;margin:0 0 0 48px;padding:0;max-height:none;opacity:1;gap:4px;overflow:visible}
+  .top.solid .sec{margin-top:0}
+  .top:not(.solid) .sec a{visibility:visible;color:var(--cream);background:transparent;border-color:transparent;text-shadow:0 1px 10px rgba(0,0,0,.25)}
+  .top:not(.solid) .sec a[aria-current="true"]{border-color:rgba(247,242,232,.45)}
+  .sec a{background:transparent;border-color:transparent}
+  .sec a:hover{border-color:var(--line)}
+  html{scroll-padding-top:84px}
+}
 
 /* ---------- hero ---------- */
 .hero{position:relative;height:max(100svh,780px);overflow:hidden;background:var(--ivy);color:var(--cream)}
@@ -282,6 +301,9 @@ if(s||rm){el.remove()}else{try{sessionStorage.setItem('ivyIntro','1')}catch(e){}
 
 <header class="top" id="top">
   <a class="wm" href="#hero" aria-label="Little Ivy Craft"><i>little</i><b>IVY</b></a>
+  <nav class="sec" id="secnav" aria-label="Секции">
+    <a href="#make" class="tap" data-t="n1">Зайче</a><a href="#gallery" class="tap" data-t="n2">Галерия</a><a href="#dates" class="tap" data-t="n3">Срокове</a><a href="#gifts" class="tap" data-t="n4">Подаръци</a><a href="#about" class="tap" data-t="n5">Контакти</a>
+  </nav>
   <div class="lang" role="group" aria-label="Език / Language">
     <button type="button" data-lang="bg" aria-pressed="true">БГ</button>
     <button type="button" data-lang="en" aria-pressed="false">EN</button>
@@ -512,6 +534,7 @@ var TH={pink:'#c25f7b',blue:'#2f63b0',navy:'#22386e',green:'#3d6a4b'};
 var DEF_TH={pink:'pink',blue:'navy',brown:'blue'};
 
 var T={bg:{
+ n1:'Зайче',n2:'Галерия',n3:'Срокове',n4:'Подаръци',n5:'Контакти',
  h_eye:'Бебешка визитка · ръчна изработка',h_fact:'Поръчаш ли сега · при теб до',h_make:'2–3 дни<br>изработка',
  h1_pink:'Зайчето, което помни първия ѝ ден.',h1_blue:'Зайчето, което помни първия му ден.',h1_brown:'Зайчето, което помни първия ден.',
  cap_pink:'Розово · нежно, за малки принцеси',cap_blue:'Синьо · свежо и уютно, за малки принцове',cap_brown:'Кафяво · топло, за момче и момиче',
@@ -546,6 +569,7 @@ var T={bg:{
  ics_baby:'Прати данните на бебето на Little Ivy',ics_baby_d:'Име, час, тегло и ръст – и зайчето тръгва. WhatsApp: https://wa.me/447898632491',
  ics_occ:'Поръчай зайчето от Little Ivy',ics_occ_d:'Последен ден за поръчка, за да стигне за {o}. WhatsApp: https://wa.me/447898632491'
 },en:{
+ n1:'Bunny',n2:'Gallery',n3:'Dates',n4:'Gifts',n5:'Contact',
  h_eye:'Baby keepsake · handmade',h_fact:'Order now · with you by',h_make:'2–3 days<br>to make',
  h1_pink:'The bunny that remembers her first day.',h1_blue:'The bunny that remembers his first day.',h1_brown:'The bunny that remembers the first day.',
  cap_pink:'Pink · gentle, for little princesses',cap_blue:'Blue · fresh and cosy, for little princes',cap_brown:'Brown · warm, for boys and girls',
@@ -781,6 +805,14 @@ document.addEventListener('pointerdown',function(e){var el=e.target.closest('.ta
 
 /* header state */
 new IntersectionObserver(function(en){$('#top').classList.toggle('solid',!en[0].isIntersecting)},{rootMargin:'-70% 0px 0px 0px'}).observe($('#hero'));
+
+/* section nav: highlight current section */
+(function(){var nav=$('#secnav'),links=$$('#secnav a');
+ var spy=new IntersectionObserver(function(en){en.forEach(function(x){if(!x.isIntersecting)return;var id='#'+x.target.id;
+  links.forEach(function(a){var on=a.getAttribute('href')===id;a.setAttribute('aria-current',on);if(on&&nav.scrollWidth>nav.clientWidth){nav.scrollTo({left:a.offsetLeft-nav.clientWidth/2+a.offsetWidth/2,behavior:'smooth'})}})})},{rootMargin:'-40% 0px -55% 0px'});
+ ['make','gallery','dates','gifts','about'].forEach(function(id){spy.observe(document.getElementById(id))});
+ new IntersectionObserver(function(en){if(en[0].isIntersecting)links.forEach(function(a){a.setAttribute('aria-current','false')})},{rootMargin:'-40% 0px -55% 0px'}).observe($('#hero'));
+})();
 
 /* reveal */
 var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px'});
